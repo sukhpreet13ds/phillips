@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phillips CJDR Service - Win a New TV</title>
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+        integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+        
+    <style>
+        :root {
+            --brand-red: #b91c1c;
+            --brand-red-dark: #991b1b;
+            --brand-red-light: #fef2f2;
+            --brand-red-border: #fecaca;
+            --text-dark: #111827;
+            --text-body: #4b5563;
+            --text-muted: #6b7280;
+            --bg-page: #f8f9fb;
+            --bg-card: #ffffff;
+            --border-color: #e5e7eb;
+            --input-border: #d1d5db;
+            --footer-bg: #111317;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+#privacyLink, #rulesLink{
+    color: #881313;
+}
+        .container {
+            width: 100%;
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0;
+        }
+
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .navbar-logo img {
+            height: 96px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .navbar-contact {
+            text-align: right;
+            line-height: 1.35;
+        }
+
+        .navbar-dealer {
+            font-size: 0.8125rem;
+            color: var(--text-body);
+            font-weight: 500;
+        }
+
+        .navbar-phone {
+            font-size: 0.9375rem;
+            font-weight: 700;
+            color: var(--brand-red);
+            display: inline-block;
+        }
+
+        .navbar-phone:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 44px 0 36px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 44px;
+            align-items: start;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--brand-red);
+            margin-bottom: 12px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            display: inline-block;
+            width: 22px;
+            height: 2px;
+            background-color: var(--brand-red);
+        }
+
+        .hero-title {
+            font-size: clamp(2.1rem, 4.2vw, 65px);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .hero-title .highlight {
+            color: var(--brand-red);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.35rem, 2.5vw, 2rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+        }
+
+        .tv-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(17, 24, 39, 0.12);
+            background-color: #991b1b;
+            margin-bottom: 20px;
+        }
+
+        .tv-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .tv-caption {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            background-color: rgba(17, 19, 23, 0.82);
+            color: #ffffff;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.01em;
+        }
+
+        .hero-description {
+            font-size: 0.96875rem;
+            color: var(--text-body);
+            margin-bottom: 18px;
+            line-height: 1.55;
+        }
+
+        .notice-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--brand-red-light);
+            border: 1px solid var(--brand-red-border);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: #881313;
+        }
+
+        .notice-bar i {
+            color: var(--brand-red);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* Form Card */
+        .form-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: 0 14px 36px rgba(17, 24, 39, 0.08);
+            border: 1px solid rgba(229, 231, 235, 0.8);
+            padding: 28px 28px 24px;
+        }
+
+        .form-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.015em;
+            margin-bottom: 4px;
+        }
+
+        .form-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .preview-banner {
+            background-color: #f3f4f6;
+            color: var(--text-body);
+            font-size: 0.78125rem;
+            padding: 9px 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .form-label .req {
+            color: var(--brand-red);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 0.9375rem;
+            font-family: inherit;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .form-control::placeholder {
+            color: #9ca3af;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--brand-red);
+            box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+        }
+
+        .form-control.is-invalid {
+            border-color: var(--brand-red);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 6px 0 18px;
+            font-size: 0.8125rem;
+            color: var(--text-body);
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 2px;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--brand-red);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group .optional {
+            color: var(--text-muted);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--brand-red);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 20px;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--brand-red-dark);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        .form-disclaimer {
+            margin-top: 14px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .form-disclaimer a {
+            color: var(--text-dark);
+            text-decoration: underline;
+            font-weight: 500;
+        }
+
+        .form-feedback {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.84375rem;
+            font-weight: 500;
+        }
+
+        .form-feedback.success {
+            display: block;
+            background-color: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .form-feedback.error {
+            display: block;
+            background-color: var(--brand-red-light);
+            color: #991b1b;
+            border: 1px solid var(--brand-red-border);
+        }
+
+        /* How to Enter Section */
+        .how-to-section {
+            padding: 16px 0 64px;
+        }
+
+        .how-to-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+            border: 1px solid rgba(229, 231, 235, 0.8);
+            padding: 32px 36px;
+        }
+
+        .how-to-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+            letter-spacing: -0.015em;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            position: relative;
+        }
+
+        .step-item:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: -14px;
+            top: 4px;
+            bottom: 4px;
+            width: 1px;
+            background-color: var(--border-color);
+        }
+
+        .step-badge {
+            border-radius: 10px;
+            color: #881313;
+            font-size: 2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 3px;
+            line-height: 1.3;
+        }
+
+        .step-content p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--footer-bg);
+            /* border-top: 4px solid var(--brand-red); */
+            color: #ffffff;
+            padding: 40px 0 26px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 32px;
+            align-items: stretch;
+            padding-bottom: 32px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-touch-card {
+            background-color: #ffffff;
+            color: var(--text-dark);
+            border-radius: 14px;
+            padding: 28px 28px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .footer-touch-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .footer-touch-dept {
+            font-size: 0.9375rem;
+            color: var(--text-body);
+            margin-bottom: 2px;
+        }
+
+        .footer-touch-phone {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #5f6672;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .footer-touch-phone:hover {
+            color: var(--brand-red);
+            text-decoration: underline;
+        }
+
+        .hours-list {
+            list-style: none;
+            max-width: 310px;
+            width: 100%;
+            margin: 0 auto 20px;
+            text-align: left;
+            font-size: 0.9375rem;
+            color: var(--text-dark);
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 3px 0;
+        }
+
+        .hours-list li.is-today {
+            font-weight: 700;
+        }
+
+        .hours-link {
+            font-size: 0.9375rem;
+            font-weight: 700;
+            color: #5f6672;
+            display: inline-block;
+        }
+
+        .hours-link:hover {
+            color: var(--brand-red);
+            text-decoration: underline;
+        }
+
+        .footer-map {
+            border-radius: 14px;
+            overflow: hidden;
+            min-height: 360px;
+            background-color: #1f2937;
+        }
+
+        .footer-map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            border: 0;
+            display: block;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            font-size: 0.9375rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .footer-address {
+            font-size: 0.84375rem;
+            color: #d1d5db;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+        .footer-phone {
+            font-size: 0.9375rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .footer-link {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .footer-link:hover,
+        .footer-phone:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .step-item:not(:last-child)::after {
+                display: none;
+            }
+
+            .step-item:not(:last-child) {
+                padding-bottom: 20px;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .navbar-logo img{
+                height: 75px;
+            }
+             .navbar-inner {
+                flex-direction: row;
+                /* align-items: flex-start; */
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .navbar-inner {
+                flex-direction: row;
+                /* align-items: flex-start; */
+                gap: 10px;
+            }
+
+            .navbar-contact {
+                text-align: left;
+            }
+
+            .hero-section {
+                padding: 28px 0 24px;
+            }
+
+            .form-card {
+                padding: 22px 18px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .how-to-card {
+                padding: 24px 20px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .footer-right {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="navbar animate__animated animate__fadeInUp">
+        <div class="container navbar-inner">
+            <a href="#" class="navbar-logo" aria-label="Phillips CJDR Home">
+                <img src="assets/Logo.avif" alt="Phillips CJDR Logo">
+            </a>
+            <div class="navbar-contact">
+                <div class="navbar-dealer">Phillips Chrysler Jeep Dodge Ram</div>
+                <a href="tel:3522298589" class="navbar-phone">Service: (352) 229-8589</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Hero Section -->
+    <main>
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <!-- Left Column -->
+                <div class="hero-left animate__animated animate__fadeInUp">
+                    <div class="eyebrow">Vehicle Appraisal Giveaway</div>
+                    <h1 class="hero-title">Win a <span class="highlight">New TV</span></h1>
+                    <p class="hero-subtitle">While You're At Phillips</p>
+
+                    <div class="tv-card">
+                        <img src="assets/TV.png" alt="New TV Giveaway">
+                        <span class="tv-caption">TV image for illustration only.</span>
+                    </div>
+
+                    <p class="hero-description">
+                        Get a free appraisal of your vehicle and you're entered to win. Speak to an associate today to
+                        get started, or complete the form below to get more information.
+                    </p>
+
+                    <div class="notice-bar">
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        <span>No purchase necessary. No obligation to sell or trade.</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Form Card -->
+                <div class="form-card animate__animated animate__fadeInUp">
+                    <h2 class="form-title">Get More Information</h2>
+                    <p class="form-subtitle">Learn more about your complimentary vehicle appraisal.</p>
+
+                    <div class="preview-banner">
+                        Preview only. Please use sample contact details.
+                    </div>
+
+                    <form id="infoForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="firstName">First name <span class="req">*</span></label>
+                                <input class="form-control" type="text" id="firstName" name="firstName"
+                                    placeholder="First name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="lastName">Last name <span class="req">*</span></label>
+                                <input class="form-control" type="text" id="lastName" name="lastName"
+                                    placeholder="Last name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="mobilePhone">Mobile phone <span class="req">*</span></label>
+                            <input class="form-control" type="tel" id="mobilePhone" name="mobilePhone"
+                                placeholder="(555) 123-4567" maxlength="14" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email <span class="req">*</span></label>
+                            <input class="form-control" type="email" id="email" name="email"
+                                placeholder="you@example.com" required>
+                        </div>
+
+                        <label class="checkbox-group" for="marketingConsent">
+                            <input type="checkbox" id="marketingConsent" name="marketingConsent">
+                            <span>Phillips may call or text me about offers. <span class="optional">(Optional)</span></span>
+                        </label>
+
+                        <button type="submit" class="btn-submit">Submit</button>
+
+                        <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+                        <p class="form-disclaimer">
+                            Submitting this form is a request for information and does not count as an entry. By
+                            submitting, you agree to the <a href="https://www.phillipscjdr.com/legal.htm" target= "_blank" id="rulesLink">Official Rules</a> and
+                            <a href="https://www.phillipscjdr.com/tools/complyauto/privacy-policy.htm" target="_blank" id="privacyLink">Privacy Policy</a>.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Enter Section -->
+        <section class="how-to-section">
+            <div class="container">
+                <div class="how-to-card animate__animated animate__fadeInUp">
+                    <h2 class="how-to-title">How to enter</h2>
+                    <div class="steps-grid">
+                        <div class="step-item">
+                            <div class="step-badge">1</div>
+                            <div class="step-content">
+                                <h3>Speak with an associate</h3>
+                                <p>about the giveaway.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-badge">2</div>
+                            <div class="step-content">
+                                <h3>Get a complimentary appraisal</h3>
+                                <p>of your vehicle at a time that works for you.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-badge">3</div>
+                            <div class="step-content">
+                                <h3>Your name goes into the drawing.</h3>
+                                <p>That's it!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer animate__animated animate__fadeInUp">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-touch-card">
+                    <h2 class="footer-touch-title">Get in Touch</h2>
+                    <p class="footer-touch-dept">Contact Our Sales Department</p>
+                    <a href="tel:3524140826" class="footer-touch-phone">(352) 414-0826</a>
+
+                    <ul class="hours-list" id="hoursList">
+                        <li data-day="1"><span>Monday</span><span>8:30AM-8:00PM</span></li>
+                        <li data-day="2"><span>Tuesday</span><span>8:30AM-8:00PM</span></li>
+                        <li data-day="3" class="is-today"><span>Wednesday</span><span>8:30AM-8:00PM</span></li>
+                        <li data-day="4"><span>Thursday</span><span>8:30AM-8:00PM</span></li>
+                        <li data-day="5"><span>Friday</span><span>8:30AM-8:00PM</span></li>
+                        <li data-day="6"><span>Saturday</span><span>8:30AM-6:00PM</span></li>
+                        <li data-day="0"><span>Sunday</span><span>11:00AM-4:00PM</span></li>
+                    </ul>
+                </div>
+
+                <div class="footer-map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4496.16231025548!2d-82.12726002370054!3d29.152518260276494!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88e7d3631ea50823%3A0x20ffc1f47c9d6350!2sPhillips%20Chrysler%20Jeep%20Dodge%20Ram!5e1!3m2!1sen!2sus!4v1798610896485!5m2!1sen!2sus"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        title="Phillips Chrysler Jeep Dodge Ram Location Map"></iframe>
+                </div>
+            </div>
+
+            <div class="footer-inner">
+                <div>
+                    <div class="footer-brand">Phillips Chrysler Jeep Dodge Ram</div>
+                    <div class="footer-address">3440 S Pine Ave, Ocala, FL 34471</div>
+                </div>
+                <div class="footer-right">
+                    <a href="tel:3522298589" class="footer-phone">Service: (352) 229-8589</a>
+                    <a href="https://www.phillipscjdr.com" target="_blank" rel="noopener noreferrer"
+                        class="footer-link">Visit PhillipsCJDR.com</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const form = document.getElementById('infoForm');
+            const phoneInput = document.getElementById('mobilePhone');
+            const feedback = document.getElementById('formFeedback');
+
+            // Highlight current day of the week in footer hours
+            const today = new Date().getDay();
+            document.querySelectorAll('#hoursList li').forEach(function (item) {
+                item.classList.toggle('is-today', Number(item.dataset.day) === today);
+            });
+
+            // Auto-format US phone number as (555) 123-4567
+            phoneInput.addEventListener('input', function (e) {
+                const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
+                let formatted = '';
+                if (digits.length > 0) {
+                    formatted = '(' + digits.slice(0, 3);
+                }
+                if (digits.length >= 4) {
+                    formatted += ') ' + digits.slice(3, 6);
+                }
+                if (digits.length >= 7) {
+                    formatted += '-' + digits.slice(6, 10);
+                }
+                e.target.value = formatted;
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                feedback.className = 'form-feedback';
+                feedback.textContent = '';
+
+                const fields = ['firstName', 'lastName', 'mobilePhone', 'email'];
+                let isValid = true;
+
+                fields.forEach(function (id) {
+                    const el = document.getElementById(id);
+                    const val = el.value.trim();
+                    el.classList.remove('is-invalid');
+
+                    if (!val) {
+                        el.classList.add('is-invalid');
+                        isValid = false;
+                    } else if (id === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+                        el.classList.add('is-invalid');
+                        isValid = false;
+                    } else if (id === 'mobilePhone' && val.replace(/\D/g, '').length < 10) {
+                        el.classList.add('is-invalid');
+                        isValid = false;
+                    }
+                });
+
+                if (!isValid) {
+                    feedback.className = 'form-feedback error';
+                    feedback.textContent = 'Please complete all required fields with valid contact details.';
+                    return;
+                }
+
+                feedback.className = 'form-feedback success';
+                feedback.textContent = 'Thank you! Your request for appraisal information has been received.';
+                form.reset();
+            });
+        })();
+    </script>
+</body>
+
+</html>
